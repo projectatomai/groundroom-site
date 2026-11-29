@@ -1,0 +1,10 @@
+# Groundroom
+
+> Early native home and garden design project. There is no public installer.
+
+Groundroom is exploring editable 3D layouts for indoor and outdoor spaces. The scope includes house and room templates, approximate photo-assisted models, plant placement, furniture swaps, and an optional shared asset library. Mac is the initial prototype; iPhone, iPad and Vision Pro are planned.
+
+- [Project overview](https://groundroom.com/)
+- [Questions and current availability](https://groundroom.com/help/)
+- [Privacy](https://groundroom.com/privacy/)
+- [Community contribution roles](https://jobley.ai/volunteer/#open-garden-design)
