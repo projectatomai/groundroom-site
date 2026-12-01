@@ -69,9 +69,7 @@ def page(route, body):
  </header>
  <main id="main">{body}</main>
  <footer class="wrap site-footer">
-  <a href="/" class="footer-brand">Groundroom</a>
-  <p>An early native design project.</p>
-  <nav aria-label="Footer"><a href="/help/">Questions</a><a href="/privacy/">Privacy</a><span>Hosted on Cloudflare</span></nav>
+  <p>&copy; Groundroom</p>
  </footer>
 </body>
 </html>
