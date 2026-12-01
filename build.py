@@ -9,7 +9,6 @@ ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"dist"
 URL="https://groundroom.ai/"
 NAME="Groundroom"
-ROLES="https://projectatom.ai/jobs?from=groundroom.ai#apply"
 DESC="Groundroom is an early native design project for planning rooms and gardens with editable 3D layouts."
 PAGES={
  "": ("Groundroom | Plan rooms and gardens together",DESC),
@@ -64,7 +63,7 @@ def page(route, body):
   <div class="wrap site-header-inner">
    <a class="brand-link" href="/" aria-label="Groundroom home"><img src="/assets/mark.svg" width="32" height="32" alt=""><span>Groundroom</span></a>
    <nav aria-label="Main">
-    <a href="/#project">The project</a><a href="/help/">Questions</a><a class="nav-cta" href="{ROLES}">Contribute</a>
+    <a href="/#project">The project</a><a href="/help/">Questions</a>
    </nav>
   </div>
  </header>
@@ -95,7 +94,6 @@ Groundroom is exploring editable 3D layouts for indoor and outdoor spaces. The s
 - [Project overview]({URL})
 - [Questions and current availability]({URL}help/)
 - [Privacy]({URL}privacy/)
-- [Community contribution roles]({ROLES})
 """)
  print(f"Built {len(PAGES)} canonical pages and a 404 in {OUT}")
 HOME=f"""
@@ -115,12 +113,12 @@ HOME=f"""
   <ol class="work">
    <li><span aria-hidden="true">01</span><div><h3>Block out your home</h3><p>Start from a house or room template. The project is exploring editable 3D approximations from an exterior photo or a set of room photos, with dimensions you can check and adjust.</p></div></li>
    <li><span aria-hidden="true">02</span><div><h3>Try a different layout</h3><p>Move plants around the house, try another sofa, or borrow an outdoor piece for a different plan. The planned library reuses plants and furniture across projects.</p></div></li>
-   <li><span aria-hidden="true">03</span><div><h3>Keep control of the design</h3><p>Optional ATOM design assistance is in scope. The editor is intended to stay useful without it, with suggestions you can review, decline or adjust.</p></div></li>
+   <li><span aria-hidden="true">03</span><div><h3>Keep control of the design</h3><p>Optional AI design assistance is in scope. The editor is intended to stay useful without it, with suggestions you can review, decline or adjust.</p></div></li>
   </ol>
  </section>
  <section class="project-status" aria-labelledby="status-title"><div class="wrap status-inner">
    <div><h2 id="status-title">Early development</h2><p>Mac is the first prototype. Native iPhone, iPad and Vision Pro experiences are planned. There is no public build to download.</p></div>
-   <a class="button button-dark" href="{ROLES}">See contribution roles</a>
+   <a class="button button-dark" href="/help/">Read the questions</a>
  </div></section>
 """
 HELP="""<article class="wrap text-page"><h1>Groundroom questions</h1>"""+''.join(f'<section><h2>{e(q)}</h2><p>{e(a)}</p></section>' for q,a in FAQ)+"""</article>"""
