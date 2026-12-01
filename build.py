@@ -7,9 +7,9 @@ import json, shutil
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"dist"
-URL="https://groundroom.com/"
+URL="https://groundroom.ai/"
 NAME="Groundroom"
-ROLES="https://jobley.ai/volunteer/#open-garden-design"
+ROLES="https://projectatom.ai/jobs?from=groundroom.ai#apply"
 DESC="Groundroom is an early native design project for planning rooms and gardens with editable 3D layouts."
 PAGES={
  "": ("Groundroom | Plan rooms and gardens together",DESC),
@@ -72,7 +72,7 @@ def page(route, body):
  <footer class="wrap site-footer">
   <a href="/" class="footer-brand">Groundroom</a>
   <p>An early native design project.</p>
-  <nav aria-label="Footer"><a href="/help/">Questions</a><a href="/privacy/">Privacy</a></nav>
+  <nav aria-label="Footer"><a href="/help/">Questions</a><a href="/privacy/">Privacy</a><span>Hosted on Cloudflare</span></nav>
  </footer>
 </body>
 </html>
