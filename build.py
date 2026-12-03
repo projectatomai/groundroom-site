@@ -39,7 +39,6 @@ def page(route, body):
  <title>{e(title)}</title>
  <meta name="description" content="{e(desc)}">
  <meta name="theme-color" content="#f6f2e8">
- <link rel="canonical" href="{canonical}">
  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
  <link rel="stylesheet" href="/assets/site.css">
  <meta property="og:type" content="website">
@@ -55,7 +54,6 @@ def page(route, body):
  <meta name="twitter:title" content="{e(title)}">
  <meta name="twitter:description" content="{e(desc)}">
  <meta name="twitter:image" content="{URL}assets/social-card.png">
- <script type="application/ld+json">{schema}</script>
 </head>
 <body>
  <a class="skip" href="#main">Skip to content</a>
@@ -81,19 +79,8 @@ def main():
  for route,body in {"":HOME,"help/":HELP,"privacy/":PRIVACY}.items():
   write(route+"index.html",page(route,body))
  write("404.html",page("","""<section class="wrap text-page"><h1>That page isn’t here.</h1><p>You can return to the Groundroom project.</p><a class="nav-cta" href="/">Back to Groundroom</a></section>""").replace("<title>Groundroom | Plan rooms and gardens together</title>","<title>Page not found | Groundroom</title>\n <meta name=\"robots\" content=\"noindex\">"))
- write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f" <url><loc>{urljoin(URL,r)}</loc></url>\n" for r in PAGES)+"</urlset>\n")
- write("robots.txt","User-agent: *\nAllow: /\n\nSitemap: "+URL+"sitemap.xml\n")
- write("llms.txt",f"""# Groundroom
-
-> Early native home and garden design project. There is no public installer.
-
-Groundroom is exploring editable 3D layouts for indoor and outdoor spaces. The scope includes house and room templates, approximate photo-assisted models, plant placement, furniture swaps, and an optional shared asset library. Mac is the initial prototype; iPhone, iPad and Vision Pro are planned.
-
-- [Project overview]({URL})
-- [Questions and current availability]({URL}help/)
-- [Privacy]({URL}privacy/)
-""")
- print(f"Built {len(PAGES)} canonical pages and a 404 in {OUT}")
+ write("robots.txt","User-agent: *\nAllow: /\n")  # NO SEO: no sitemap
+ print(f"Built {len(PAGES)} pages and a 404 in {OUT}")
 HOME=f"""
  <section class="wrap hero" aria-labelledby="headline">
   <div class="hero-copy">

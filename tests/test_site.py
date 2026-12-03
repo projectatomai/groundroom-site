@@ -23,7 +23,6 @@ class GroundroomSite(unittest.TestCase):
    page=OUT/route/"index.html"
    raw=page.read_text()
    tags=Page(page).tags
-   self.assertEqual([a["href"] for t,a in tags if t=="link" and a.get("rel")=="canonical"],[URL+route])
    self.assertEqual(sum(t=="h1" for t,a in tags),1)
    self.assertIn(("main",{"id":"main"}),tags)
    self.assertEqual([a["content"] for t,a in tags if t=="meta" and a.get("property")=="og:image"],[URL+"assets/social-card.png"])
@@ -42,11 +41,8 @@ class GroundroomSite(unittest.TestCase):
      if path.is_dir(): path=path/"index.html"
      self.assertTrue(path.is_file(),(page,tag,attr,url))
  def test_search_and_security(self):
-  sitemap=ET.parse(OUT/"sitemap.xml")
-  self.assertEqual([a.text for a in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")],
-                   [URL,URL+"help/",URL+"privacy/"])
-  self.assertIn("Sitemap: "+URL+"sitemap.xml",(OUT/"robots.txt").read_text())
-  self.assertIn("no public installer",(OUT/"llms.txt").read_text())
+  self.assertNotIn("Sitemap:",(OUT/"robots.txt").read_text())
+  self.assertFalse((OUT/"sitemap.xml").exists() or (OUT/"llms.txt").exists())
   self.assertIn("form-action 'none'",(OUT/"_headers").read_text())
   self.assertFalse((OUT/"download").exists())
   self.assertIn('content="noindex"',(OUT/"404.html").read_text())
